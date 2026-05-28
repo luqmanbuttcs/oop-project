@@ -8,9 +8,11 @@ A comprehensive, 3-tier C# Windows Forms desktop application designed to streaml
 
 ```text
 LawFirmManagementSystem/
+├── LawFirmManagementSystem.sln     # Main Visual Studio Solution File
 ├── Database/
 │   └── Schema.sql                  # Complete SQL Server database schema and seed data
 ├── LawFirm.Core/                   # Business Logic (BLL) & Data Access (DAL) Layers
+│   ├── LawFirm.Core.csproj         # Core Class Library Project
 │   ├── BL/                         # Business Logic Objects (Models)
 │   │   ├── AdminBL.cs
 │   │   ├── CaseBL.cs
@@ -47,9 +49,11 @@ LawFirmManagementSystem/
 │       ├── Configuration.cs        # Database connection manager
 │       └── Validations.cs          # Centralized business validations
 ├── LawFirm.Tests/                  # Unit Testing Project
+│   ├── LawFirm.Tests.csproj        # NUnit Test Project
 │   └── BLTests/
 │       └── ValidationTests.cs      # Core business rule test cases
 ├── LawFirm.UI/                     # Presentation Layer (Windows Forms)
+│   ├── LawFirm.UI.csproj           # WinForms Application Project
 │   ├── App.config                  # DB Connection strings
 │   ├── Program.cs                  # Application entry point
 │   ├── Utility/
@@ -76,10 +80,10 @@ LawFirmManagementSystem/
 
 ## 🏗️ Architecture & Design Patterns
 
-The project follows a strict **3-Tier Architecture**:
-1.  **Presentation Layer (`LawFirm.UI`)**: WinForms responsible exclusively for UX/UI.
-2.  **Business Logic Layer (`LawFirm.Core/BL`)**: Contains the domain objects, core entities, and centralized validations.
-3.  **Data Access Layer (`LawFirm.Core/DL`)**: Handles SQL Server queries, abstracting database interactions behind interfaces.
+The project follows a strict **3-Tier Architecture**, separated into formal Class Libraries (DLLs) for enforced dependency boundaries:
+1.  **Presentation Layer (`LawFirm.UI.exe`)**: WinForms responsible exclusively for UX/UI.
+2.  **Business Logic Layer (`LawFirm.Core.dll` - BL)**: Contains the domain objects, core entities, and centralized validations.
+3.  **Data Access Layer (`LawFirm.Core.dll` - DL)**: Handles SQL Server queries, abstracting database interactions behind interfaces.
 
 ### Design Patterns Used
 *   **Repository Pattern**: Database operations are abstracted away from the UI. For example, `IUserRepository` defines what can be done, while `UserRepositoryDB` implements the SQL statements.
